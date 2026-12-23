@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function prof() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function hasProf() { return exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    /* مستخدم مفعّل بدور معروف فقط (pending أو دور غير معروف = لا وصول) */
+    function ok() { return signedIn() && hasProf() && prof().active != false
+                    && prof().role in ['admin','supervisor','tech','viewer']; }
+    function role() { return prof().role; }
+    function admin() { return ok() && role() == 'admin'; }
+    function staff() { return ok() && role() in ['admin','supervisor']; }
+    function writer() { return ok() && role() in ['admin','supervisor','tech']; }
+
+    match /users/{u} {
+      allow read: if signedIn() && (request.auth.uid == u || ok());
+      /* تسجيل ذاتي: دور pending فقط وحقول محددة وبنفس بريد الحساب */
+      allow create: if (request.auth.uid == u
+                        && request.resource.data.keys().hasOnly(['name','email','role','active'])
+                        && request.resource.data.role == 'pending'
+                        && request.resource.data.active == true
+                        && request.resource.data.email == request.auth.token.email)
+                    || admin();
+      allow update, delete: if admin();
+    }
+
+    /* سجل التدقيق: لا تعديل ولا حذف أبدًا */
+    match /audit/{a} {
+      allow read: if admin();
+      allow create: if ok()
+                    && request.resource.data.u == request.auth.token.email
+                    && request.resource.data.keys().hasOnly(['t','u','uid','a','c','l','id','d']);
+      allow update, delete: if false;
+    }
+
+    match /departments/{d} { allow read: if ok(); allow write: if staff(); }
+
+    match /equipment/{d} {
+      allow read: if ok();
+      allow create: if staff();
+      allow update: if staff()
+                    || (ok() && role() == 'tech'
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+      allow delete: if admin();
+    }
+
+    match /workorders/{d} {
+      allow read: if ok();
+      allow create, update: if writer();
+      allow delete: if admin();
+    }
+
+    match /kb/{d} {
+      allow read: if ok();
+      allow create, update: if staff()
+                    || (ok() && role() == 'tech' && request.resource.data.status == 'unverified');
+      allow delete: if staff();
+    }
+
+    match /docs/{d} {
+      allow read: if ok();
+      allow create: if writer();
+      allow update, delete: if staff();
+    }
+
+    match /places/{d}   { allow read: if ok(); allow write: if admin(); }
+    match /dreports/{d} {
+      allow read: if ok();
+      allow create: if writer();
+      allow update, delete: if admin();
+    }
+    match /years/{d}    { allow read: if ok(); allow write: if admin(); }
+
+    /* أي شيء آخر ممنوع */
+    match /{document=**} { allow read, write: if false; }
+  }
+}
