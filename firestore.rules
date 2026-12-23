@@ -71,6 +71,7 @@ service cloud.firestore {
       allow update, delete: if admin();
     }
     match /years/{d}    { allow read: if ok(); allow write: if admin(); }
+    match /settings/{d} { allow read: if ok(); allow write: if admin(); }
 
     /* أي شيء آخر ممنوع */
     match /{document=**} { allow read, write: if false; }

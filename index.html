@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f2f38"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta property="og:title" content="مستشفى حميات التل الكبير"><meta property="og:description" content="نظام الصيانة وإدارة الأصول"><meta property="og:image" content="icons/og-image.jpg"><meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0f2f38"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:title" content="مستشفى حميات التل الكبير"><meta property="og:description" content="نظام الصيانة وإدارة الأصول"><meta property="og:image" content="og-image.jpg"><meta name="referrer" content="same-origin">
 <title>مستشفى حميات التل الكبير</title>
-<script src="vendor/xlsx.full.min.js"></script>
-<script src="vendor/qrcode.js"></script><script src="vendor/exceljs.min.js"></script>
+<script src="xlsx.full.min.js"></script>
+<script src="qrcode.js"></script><script src="exceljs.min.js"></script>
 <script src="i18n.js"></script>
 <style>
-@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(vendor/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(vendor/ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(vendor/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;src:url(vendor/ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;src:url(vendor/ibm-plex-sans-arabic-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;src:url(vendor/ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;src:url(ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;src:url(ibm-plex-sans-arabic-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;src:url(ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2')}
 :root{--bg:#eef3f4;--pn:#fff;--ink:#12303a;--mu:#5d7780;--ln:#d3e0e3;--ac:#0b7a75;--ac2:#065a56;--ok:#1b8a4b;--wn:#c47a00;--er:#c23b3b;--sb:#0f2f38;--r:8px}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1a1e;--pn:#15272d;--ink:#e3eef0;--mu:#8aa6ad;--ln:#274149;--ac:#3cb8b0;--ac2:#5fd0c8;--sb:#08141a}}
 *{box-sizing:border-box}body{margin:0;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
@@ -245,7 +245,7 @@ const APP_URL='',SOON=40; // APP_URL: رابط التطبيق الثابت ال�
 const APP_VER='1.0';
 const aboutHtml=()=>`<div class="abt"><b>عن التطبيق</b><p>مستشفى حميات التل الكبير · نظام الصيانة وإدارة الأصول</p><p>حقوق ملكية هذا التطبيق محفوظة لـ <strong>م/محمود السيد</strong></p><p class="dua">الرجاء الدعاء لوالديه بالرحمة والمغفرة 🤲</p><small>الإصدار ${APP_VER}</small></div>`;
 const CLOUDINARY = {cloud:'', preset:''}; // رفع الملفات: Cloud name + اسم الـ Unsigned upload preset من لوحة Cloudinary (مش سرّية)
-const FIREBASE_CONFIG = null; // {apiKey:"...",authDomain:"...",projectId:"...",storageBucket:"...",appId:"..."}
+let FIREBASE_CONFIG = null; // {apiKey:"...",authDomain:"...",projectId:"...",storageBucket:"...",appId:"..."}
 
 const ST={operational:'يعمل',faulty:'عطلان',maintenance:'تحت الصيانة',stored:'مخزن',retired:'خارج الخدمة'};
 const WS={open:'مفتوح',progress:'جاري',done:'تمت الصيانة'},PR={low:'منخفضة',medium:'متوسطة',high:'عالية',critical:'حرجة'};
@@ -276,14 +276,17 @@ function localDB(){let L={},N=0;const save=()=>idbSet(L).catch(()=>{});const mk=
  return{async init(){try{L=(await idbGet())||{}}catch(e){}},async list(c,n){const a=(L[c]||[]).map(x=>({...x}));return n?a.sort((x,y)=>x.t<y.t?1:-1).slice(0,n):a},async add(c,o){const i=mk(c,o);save();return i},async addMany(c,a){const i=a.map(o=>mk(c,o));save();return i},
  async update(c,id,o){const x=(L[c]||[]).find(x=>x.id===id);x?Object.assign(x,o):mk(c,{...o});save()},async remove(c,id){L[c]=(L[c]||[]).filter(x=>x.id!==id);save()}}}
 async function initDB(){
+ if(!FIREBASE_CONFIG&&/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)){try{const r=await fetch('/__/firebase/init.json',{cache:'no-store'});if(r.ok){const c=await r.json();if(c&&c.apiKey&&c.projectId)FIREBASE_CONFIG=c}}catch(e){}}
  if(!FIREBASE_CONFIG){if(!['localhost','127.0.0.1','[::1]',''].includes(location.hostname)){document.body.innerHTML='<div style="font:16px Tahoma;padding:40px;text-align:center;direction:rtl">⚠️ النظام غير مُهيّأ: لم يتم ربط قاعدة البيانات (FIREBASE_CONFIG). تواصل مع مسؤول النظام.</div>';throw new Error('FIREBASE_CONFIG missing')}DB=localDB();await DB.init();return false}
- const ld=f=>new Promise((r,j)=>{const s=document.createElement('script');s.src=`vendor/firebase-${f}-compat.js`;s.onload=r;s.onerror=j;document.head.append(s)});await ld('app');await Promise.all(['firestore','auth'].map(ld));
+ const ld=f=>new Promise((r,j)=>{const s=document.createElement('script');s.src=`firebase-${f}-compat.js`;s.onload=r;s.onerror=j;document.head.append(s)});await ld('app');await Promise.all(['firestore','auth'].map(ld));
  firebase.initializeApp(FIREBASE_CONFIG);FS=firebase.firestore();FS.enablePersistence({synchronizeTabs:true}).catch(()=>{});AUTH=firebase.auth();
  DB={async list(c,n){let q=FS.collection(c);if(n)q=q.orderBy('t','desc').limit(n);return(await q.get()).docs.map(d=>({...d.data(),id:d.id}))},async add(c,o){return(await FS.collection(c).add(o)).id},
   async addMany(c,a){const ids=[];for(let i=0;i<a.length;i+=400){const b=FS.batch();a.slice(i,i+400).forEach(o=>{const r=FS.collection(c).doc();ids.push(r.id);b.set(r,o)});await b.commit()}return ids},
   async update(c,id,o){await FS.collection(c).doc(id).set(o,{merge:true})},async remove(c,id){await FS.collection(c).doc(id).delete()}};return true}
 let LS=[],UNSUB;const stopLive=()=>{LS.forEach(f=>f());LS=[];UNSUB&&UNSUB();UNSUB=null};
-async function load(){const C=['departments','equipment','workorders','kb','docs','places','dreports','years'];if(!LIVE){for(const c of C)S[c]=await DB.list(c);return}
+async function loadSettings(){try{const a=(await DB.list('settings')).find(x=>x.id==='app');if(a&&a.cld){CLOUDINARY.cloud=a.cld.cloud||CLOUDINARY.cloud;CLOUDINARY.preset=a.cld.preset||CLOUDINARY.preset}}catch(e){}}
+function cldForm(){form('إعداد رفع الملفات (Cloudinary)',[{k:'cloud',l:'Cloud name',r:1,w:1},{k:'preset',l:'Upload preset (Unsigned)',r:1,w:1}],CLOUDINARY,async o=>{const c={cloud:o.cloud.trim(),preset:o.preset.trim()};await DB.update('settings','app',{cld:c});Object.assign(CLOUDINARY,c);toast('تم حفظ إعداد رفع الملفات')})}
+async function load(){loadSettings();const C=['departments','equipment','workorders','kb','docs','places','dreports','years'];if(!LIVE){for(const c of C)S[c]=await DB.list(c);return}
  stopLive();await Promise.all(C.map(c=>new Promise(res=>{let first=1;LS.push(FS.collection(c).onSnapshot(sn=>{S[c]=sn.docs.map(d=>({...d.data(),id:d.id}));if(first){first=0;res()}else if(!$('#dlg').open&&AUTH.currentUser)render()},()=>res()))})))}
 /* سجل التدقيق: كل إضافة/تعديل/حذف يتسجل باسم المستخدم */
 async function log(a,c,o,det){if(c==='audit')return;try{await DB.add('audit',{t:new Date().toISOString(),u:ME.email,uid:ME.uid||'',a,c,l:(o&&(o.code||o.name||o.email||o.title))||'',id:(o&&o.id)||'',d:det||''})}catch(e){}}
@@ -799,7 +802,7 @@ io(){return`<h2>Excel والقوالب والكروت</h2>
  <div class="k"><b style="font-size:15px">3) تصدير وطباعة</b><div class="bar"><button onclick="exportXlsx(S.equipment)">تصدير كل الأجهزة</button><label>مقاس الكارت <select id="cw"><option value="220">صغير</option><option value="260" selected>وسط</option><option value="340">كبير</option></select></label><button class="p" onclick="printLabels(filt())">طباعة ملصقات QR صغيرة (حسب فلتر الأجهزة)</button></div></div>`},
 deps(){const t=F.dt||'med';return`<div class="seg"><button type="button" class="${t==='med'?'on':''}" onclick="F.dt='med';render()">🩺 صيانة طبية</button><button type="button" class="${t==='gen'?'on':''}" onclick="F.dt='gen';render()">🔧 صيانة عامة</button></div>`+(t==='gen'?V.gen():V.depsMed())},
 depsMed(){return`<h2>الصيانة الطبية - الأقسام</h2><div class="bar">${can('edit')?'<button class="p" onclick="deptForm()">+ قسم</button>':''}</div><div class="tw"><table><tr><th>القسم</th><th>البادئة</th><th>عدد الأجهزة</th><th>الأرشيف / الطباعة</th></tr>${S.departments.map(d=>`<tr class="c" onclick="${can('edit')?`deptForm(S.departments.find(x=>x.id==='${d.id}'))`:''}"><td>${esc(d.name)}</td><td>${esc(d.prefix)}</td><td>${S.equipment.filter(e=>e.deptId===d.id).reduce((a,e)=>a+(e.qty||1),0)}</td><td><button type="button" onclick="event.stopPropagation();archive('${d.id}')">الأرشيف (${S.docs.filter(x=>x.deptId===d.id).length})</button> <button type="button" onclick="event.stopPropagation();printCards(S.equipment.filter(e=>e.deptId==='${d.id}'&&e.status!=='retired'))">طباعة الكروت</button></td></tr>`).join('')||'<tr><td colspan="4">لا توجد أقسام</td></tr>'}</table></div>`},
-users(){return`<h2>المستخدمون</h2><div class="bar"><button class="p" onclick="userForm()">+ مستخدم</button></div><div class="tw"><table><tr><th>الاسم</th><th>البريد</th><th>الصلاحية</th><th>الحساب</th></tr>${S.users.map(u=>`<tr class="c" onclick="userForm(S.users.find(x=>x.id==='${u.id}'))"><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${ROLES[u.role]||esc(u.role)}</td><td>${u.active===false?'موقوف':'مفعل'}</td></tr>`).join('')||'<tr><td colspan="4">لا يوجد</td></tr>'}</table></div>
+users(){return`<h2>المستخدمون</h2><div class="bar"><button class="p" onclick="userForm()">+ مستخدم</button><button type="button" onclick="cldForm()">إعداد رفع الملفات</button></div><div class="tw"><table><tr><th>الاسم</th><th>البريد</th><th>الصلاحية</th><th>الحساب</th></tr>${S.users.map(u=>`<tr class="c" onclick="userForm(S.users.find(x=>x.id==='${u.id}'))"><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${ROLES[u.role]||esc(u.role)}</td><td>${u.active===false?'موقوف':'مفعل'}</td></tr>`).join('')||'<tr><td colspan="4">لا يوجد</td></tr>'}</table></div>
  <p style="color:var(--mu);font-size:13px">الأدمن: كل الصلاحيات · المشرف الفني: تعديل واستيراد واعتماد · الفني: تذاكر صيانة ومعرفة فنية · المشاهد: عرض فقط.</p>`},
 rep(){const kc=(n,l,icn)=>`<div class="kc"><div class="ico">${ic(icn)}</div><div><b>${n}</b><span>${l}</span></div></div>`;const P=F.rp||'day',dt=F.rd||today(),y=+dt.slice(0,4),mo=+dt.slice(5,7),
  [a,b]=P==='range'?[F.rf||addDays(today(),-30),F.rt||today()]:P==='day'?[dt,dt]:P==='week'?[addDays(dt,-6),dt]:P==='month'?[dt.slice(0,7)+'-01',dt.slice(0,7)+'-'+String(new Date(y,mo,0).getDate()).padStart(2,'0')]:[y+'-01-01',y+'-12-31'],
@@ -852,7 +855,11 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   const f=document.querySelector('#main .fpanel.open');if(f){f.classList.remove('open');return 1}return 0};
  const cur=()=>{const a=document.querySelector('#nav a.on');return a?a.getAttribute('href'):'#/dash'};
  history.replaceState({b:1},'');trap();
- addEventListener('popstate',e=>{if(e.state&&e.state.a)return;
+ let col=null;
+ addEventListener('popstate',e=>{
+  if(col){const u=col;col=null;history.replaceState({a:1},'',u);route();setTimeout(()=>window.__nh=0,300);return}
+  if(!e.state){col=location.href;window.__nh=1;history.back();return}
+  if(e.state.a)return;
   window.__nh=1;setTimeout(()=>window.__nh=0,200);
   if(topClose()){trap();return}
   if(cur()!=='#/dash'){navTo('#/dash');trap();return}

@@ -13,12 +13,12 @@
   "background_color": "#0f2f38",
   "theme_color": "#0f2f38",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "الأجهزة", "url": "./#/equip", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "الصيانة", "url": "./#/wo", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "الأجهزة", "url": "./#/equip", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "الصيانة", "url": "./#/wo", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

@@ -4,11 +4,17 @@
     "indexes": "firestore.indexes.json"
   },
   "hosting": {
-    "public": "public",
+    "public": ".",
     "ignore": [
       "firebase.json",
+      "firestore.rules",
+      "firestore.indexes.json",
+      ".firebaserc",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "public/**",
+      "*.md",
+      "*.txt"
     ],
     "headers": [
       {
@@ -77,7 +83,7 @@
         ]
       },
       {
-        "source": "/vendor/**/*.js",
+        "source": "/*.min.js",
         "headers": [
           {
             "key": "Cache-Control",
