@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "مستشفى حميات التل الكبير",
+  "short_name": "حميات التل الكبير",
+  "description": "نظام الصيانة وإدارة الأصول",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "categories": ["business", "productivity", "medical"],
+  "background_color": "#0f2f38",
+  "theme_color": "#0f2f38",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "الأجهزة", "url": "./#/equip", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "الصيانة", "url": "./#/wo", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
