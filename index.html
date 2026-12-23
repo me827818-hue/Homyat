@@ -8,6 +8,7 @@
 <script src="xlsx.full.min.js"></script>
 <script src="qrcode.js"></script><script src="exceljs.min.js"></script>
 <script src="i18n.js"></script>
+<script src="firebase-config.js"></script>
 <style>
 @font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;src:url(ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;src:url(ibm-plex-sans-arabic-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;src:url(ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2')}
 :root{--bg:#eef3f4;--pn:#fff;--ink:#12303a;--mu:#5d7780;--ln:#d3e0e3;--ac:#0b7a75;--ac2:#065a56;--ok:#1b8a4b;--wn:#c47a00;--er:#c23b3b;--sb:#0f2f38;--r:8px}
@@ -245,7 +246,7 @@ const APP_URL='',SOON=40; // APP_URL: رابط التطبيق الثابت ال�
 const APP_VER='1.0';
 const aboutHtml=()=>`<div class="abt"><b>عن التطبيق</b><p>مستشفى حميات التل الكبير · نظام الصيانة وإدارة الأصول</p><p>حقوق ملكية هذا التطبيق محفوظة لـ <strong>م/محمود السيد</strong></p><p class="dua">الرجاء الدعاء لوالديه بالرحمة والمغفرة 🤲</p><small>الإصدار ${APP_VER}</small></div>`;
 const CLOUDINARY = {cloud:'', preset:''}; // رفع الملفات: Cloud name + اسم الـ Unsigned upload preset من لوحة Cloudinary (مش سرّية)
-let FIREBASE_CONFIG = null; // {apiKey:"...",authDomain:"...",projectId:"...",storageBucket:"...",appId:"..."}
+let FIREBASE_CONFIG = (window.FB_CONFIG&&window.FB_CONFIG.apiKey&&!/^PASTE/.test(window.FB_CONFIG.apiKey))?window.FB_CONFIG:null; // {apiKey:"...",authDomain:"...",projectId:"...",storageBucket:"...",appId:"..."}
 
 const ST={operational:'يعمل',faulty:'عطلان',maintenance:'تحت الصيانة',stored:'مخزن',retired:'خارج الخدمة'};
 const WS={open:'مفتوح',progress:'جاري',done:'تمت الصيانة'},PR={low:'منخفضة',medium:'متوسطة',high:'عالية',critical:'حرجة'};

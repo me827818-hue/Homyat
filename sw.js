@@ -1,6 +1,6 @@
 /* Service Worker - مستشفى حميات التل الكبير
    غيّر رقم النسخة V عند كل نشر جديد */
-const V='v7',
+const V='v8',
 SHELL=['./','index.html','i18n.js','manifest.json','logo.svg','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png','favicon-32.png',
 'qrcode.js','exceljs.min.js','xlsx.full.min.js','firebase-app-compat.js','firebase-firestore-compat.js','firebase-auth-compat.js',
 'ibm-plex-sans-arabic-arabic-400-normal.woff2','ibm-plex-sans-arabic-arabic-500-normal.woff2','ibm-plex-sans-arabic-arabic-700-normal.woff2',
@@ -17,7 +17,7 @@ self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting(
    مسارات /__/ (إعدادات Firebase) لا تُخزَّن أبدًا */
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
- if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/__/'))return;
+ if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/__/')||u.pathname.endsWith('/firebase-config.js'))return;
  e.respondWith(caches.open(V).then(async c=>{
   const hit=await c.match(r,{ignoreSearch:r.mode==='navigate'});
   const net=fetch(r).then(x=>{if(x&&x.ok&&x.type==='basic')c.put(r,x.clone());return x}).catch(()=>null);
