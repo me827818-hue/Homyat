@@ -22,7 +22,10 @@ service cloud.firestore {
                         && request.resource.data.active == true
                         && request.resource.data.email == request.auth.token.email)
                     || admin();
-      allow update, delete: if admin();
+      allow update: if admin()
+                    || (request.auth.uid == u
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']));
+      allow delete: if admin();
     }
 
     /* سجل التدقيق: لا تعديل ولا حذف أبدًا */
