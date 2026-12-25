@@ -1,8 +1,8 @@
 /* Service Worker - مستشفى حميات التل الكبير
    غيّر رقم النسخة V عند كل نشر جديد */
-const V='v10',
+const V='v12',
 SHELL=['./','index.html','i18n.js','manifest.json','logo.svg','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png','favicon-32.png',
-'qrcode.js','exceljs.min.js','xlsx.full.min.js','firebase-app-compat.js','firebase-firestore-compat.js','firebase-auth-compat.js',
+'qrcode.js','jszip.min.js','exceljs.min.js','xlsx.full.min.js','firebase-app-compat.js','firebase-firestore-compat.js','firebase-auth-compat.js',
 'ibm-plex-sans-arabic-arabic-400-normal.woff2','ibm-plex-sans-arabic-arabic-500-normal.woff2','ibm-plex-sans-arabic-arabic-700-normal.woff2',
 'ibm-plex-sans-arabic-latin-400-normal.woff2','ibm-plex-sans-arabic-latin-500-normal.woff2','ibm-plex-sans-arabic-latin-700-normal.woff2'];
 
