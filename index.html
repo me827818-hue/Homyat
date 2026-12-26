@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f2f38"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:title" content="مستشفى حميات التل الكبير"><meta property="og:description" content="نظام الصيانة وإدارة الأصول"><meta property="og:image" content="og-image.jpg"><meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0f2f38"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:title" content="مستشفى حميات التل الكبير"><meta property="og:description" content="نظام الصيانة وإدارة الأصول"><meta property="og:image" content="og-image.jpg"><meta name="referrer" content="same-origin">
 <title>مستشفى حميات التل الكبير</title>
-<script src="xlsx.full.min.js"></script>
-<script src="qrcode.js"></script><script src="exceljs.min.js"></script><script src="jszip.min.js"></script>
+<script>(function(){[['xlsx.full.min.js','xlsx_full_min.js'],['exceljs.min.js','exceljs_min.js'],['jszip.min.js','jszip_min.js']].forEach(function(p){document.write('<script src="'+p[0]+'" onerror="var e=document.createElement(\'script\');e.src=\''+p[1]+'\';document.head.appendChild(e)"><\/script>')})})();</script>
+<script src="qrcode.js"></script>
 <script src="i18n.js"></script>
 <script src="firebase-config.js"></script>
 <script>try{if(localStorage.getItem("view")==="desktop")document.querySelector("meta[name=viewport]").setAttribute("content","width=1280,maximum-scale=5,viewport-fit=cover")}catch(e){}</script>
@@ -445,7 +445,7 @@ const UF=[{k:'name',l:'الاسم',r:1},{k:'username',l:'اسم المستخدم
 const LOGIN_DOM='@homyat.local';
 const authMsg=x=>({'auth/email-already-in-use':'اسم المستخدم أو البريد مستخدم قبل كده','auth/admin-restricted-operation':'إنشاء الحسابات مقفول من Firebase (Sign-up disabled). فعّله مؤقتًا من Authentication ← Settings ← User actions، أو فعّل الإنشاء من السيرفر','auth/operation-not-allowed':'تسجيل الدخول بالبريد وكلمة المرور مش مفعّل في Firebase','auth/invalid-email':'صيغة اسم المستخدم أو البريد غير مقبولة','auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل)','auth/too-many-requests':'محاولات كتير، جرّب بعد شوية','auth/network-request-failed':'مفيش اتصال بالإنترنت'})[x.code]||((x.code||'')+' '+(x.message||''));
 async function apiCall(path,body){if(!LIVE)return null;let r;try{r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await AUTH.currentUser.getIdToken()},body:JSON.stringify(body)})}catch(e){return null}
- if(r.status===404||r.status===503)return null;let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Error(j.error||('خطأ '+r.status));return j}
+ let j={};try{j=await r.json()}catch(e){}if(r.status===404||r.status===503||(r.status>=500&&!j.error))return null;if(!r.ok)throw Error(j.error||('خطأ '+r.status));return j}
 async function adminSetPw(uid){const p=prompt('كلمة المرور الجديدة لهذا المستخدم (6 أحرف على الأقل)');if(!p)return;if(p.length<6)return toast('كلمة المرور قصيرة');
  try{const r=await apiCall('/api/set-password',{uid,password:p});toast(r?'تم تغيير كلمة المرور':'الميزة دي محتاجة تفعيل السيرفر (api) على Vercel')}catch(x){toast(x.message)}}
 
