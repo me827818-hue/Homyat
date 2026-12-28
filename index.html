@@ -5,7 +5,7 @@
 <meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2f38"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:title" content="مستشفى حميات التل الكبير"><meta property="og:description" content="نظام الصيانة وإدارة الأصول"><meta property="og:image" content="og-image.jpg"><meta name="referrer" content="same-origin">
 <title>مستشفى حميات التل الكبير</title>
-<script>(function(){[['xlsx.full.min.js','xlsx_full_min.js'],['exceljs.min.js','exceljs_min.js'],['jszip.min.js','jszip_min.js']].forEach(function(p){document.write('<script src="'+p[0]+'" onerror="var e=document.createElement(\'script\');e.src=\''+p[1]+'\';document.head.appendChild(e)"><\/script>')})})();</script>
+<link rel="preload" as="script" href="firebase-app-compat.js"><link rel="preload" as="script" href="firebase-firestore-compat.js"><link rel="preload" as="script" href="firebase-auth-compat.js"><link rel="preload" as="font" type="font/woff2" href="ibm-plex-sans-arabic-arabic-400-normal.woff2" crossorigin>
 <script src="qrcode.js"></script>
 <script src="i18n.js"></script>
 <script src="firebase-config.js"></script>
@@ -117,10 +117,10 @@ input[type=file]::file-selector-button{font:inherit;font-size:13px;background:va
 .sheet a svg,.sheet .row2 svg{width:20px;height:20px;stroke:var(--ac)}
 .sheet a:active{background:var(--bg)}
 
-#dlg .dh{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;background:var(--pn);padding:2px 0 10px;margin:0 0 6px}
-#dlg .dh h3{margin:0;flex:1;text-align:start}
-#dlg .dx{margin-inline-start:auto;width:38px;height:38px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0}
-#dlg .dx svg{width:18px;height:18px;stroke:var(--mu)}
+#dlg .dh,dialog.ed .dh{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;background:var(--pn);padding:2px 0 10px;margin:0 0 6px}
+#dlg .dh h3,dialog.ed .dh h3{margin:0;flex:1;text-align:start}
+#dlg .dx,dialog.ed .dx{margin-inline-start:auto;width:38px;height:38px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0}
+#dlg .dx svg,dialog.ed .dx svg{width:18px;height:18px;stroke:var(--mu)}
 .arow .go svg,.pc2 .go svg{transform:scaleX(-1)}
 .brow .tr i{margin-inline-start:auto;margin-inline-end:0}
 
@@ -225,10 +225,21 @@ dialog .bt{position:sticky;bottom:0;background:var(--pn);padding:10px 0 calc(10p
 #dlg .f input,#dlg .f select,#dlg .f textarea{width:100%;box-sizing:border-box}
 .bkg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.bkc{border:1px solid var(--ln);border-radius:12px;padding:14px;background:var(--pn);display:grid;gap:8px;align-content:start}.bkc span{color:var(--mu);font-size:13px;line-height:1.6}
 .pf svg{width:min(250px,72vw);height:auto}
+
+#toast{position:fixed!important;top:calc(12px + env(safe-area-inset-top))!important;bottom:auto!important;left:50%!important;right:auto!important;inset-inline:auto!important;transform:translateX(-50%);margin:0;width:max-content;max-width:min(92vw,540px);padding:12px 18px;border-radius:12px;border:0;font-size:15px;font-weight:600;line-height:1.7;text-align:center;z-index:2147483647;box-shadow:0 8px 28px #0007;color:#fff;background:#0b7a75;display:none;overflow:visible}
+#toast.on{display:block}#toast.er{background:#c23b3b}#toast.ok::before{content:'✓ '}#toast.er::before{content:'⚠ '}
+dialog.ed{width:min(900px,96vw)}.edw{display:grid;place-items:center;background:#0005;border-radius:10px;padding:8px}.edc{position:relative;display:inline-block;line-height:0;max-width:100%}.edc canvas{max-width:100%;max-height:48vh;display:block;background:#fff}
+#ed_ov{position:absolute;inset:0;touch-action:none;cursor:crosshair}.edr{position:absolute;border:2px dashed #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.5);pointer-events:none}
+.edm{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.edm button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.edk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mu);margin:6px 0}
+
+#toast.wn{background:#b7791f}#toast.wn::before{content:'⏳ '}
+#offb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));z-index:55;max-width:min(94vw,560px);padding:8px 16px;border-radius:999px;color:#fff;font-size:13.5px;font-weight:600;text-align:center;box-shadow:0 4px 18px #0006}
+#offb.er{background:#c23b3b}#offb.wn{background:#b7791f}#offb[hidden]{display:none}
+@media(min-width:761px){#offb{bottom:16px}}
 </style>
 </head>
 <body>
-<nav id="nav"></nav><div id="bn"></div><div id="more" class="sheet"></div><main id="main"></main><div id="toast"></div><div id="pa"></div><dialog id="dlg"></dialog>
+<nav id="nav"></nav><div id="bn"></div><div id="more" class="sheet"></div><main id="main"></main><div id="toast" popover="manual"></div><div id="pa"></div><dialog id="dlg"></dialog>
 <div id="splash"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><circle cx="256" cy="256" r="236" fill="#12355b"/><circle cx="256" cy="256" r="236" fill="none" stroke="#5eead4" stroke-width="8"/><circle cx="256" cy="150" r="38" fill="#fcd34d"/><path d="M40 340C120 250 200 196 256 196C312 196 392 250 472 340A236 236 0 0 1 40 340Z" fill="#14b8a6"/><polyline points="100,345 180,345 210,285 250,400 290,315 320,345 412,345" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg><b>مستشفى حميات التل الكبير</b><small>نظام الصيانة وإدارة الأصول</small></div>
 <div id="lg" hidden><form id="lf"><div class="lgo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><circle cx="256" cy="256" r="236" fill="#12355b"/><circle cx="256" cy="256" r="236" fill="none" stroke="#5eead4" stroke-width="8"/><circle cx="256" cy="150" r="38" fill="#fcd34d"/><path d="M40 340C120 250 200 196 256 196C312 196 392 250 472 340A236 236 0 0 1 40 340Z" fill="#14b8a6"/><polyline points="100,345 180,345 210,285 250,400 290,315 320,345 412,345" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg><b>مستشفى حميات التل الكبير</b><small>نظام الصيانة وإدارة الأصول</small></div><h2>تسجيل الدخول</h2><input id="le" type="text" inputmode="email" autocapitalize="none" autocomplete="username" spellcheck="false" placeholder="اسم المستخدم أو البريد الإلكتروني" required><input id="lp" type="password" placeholder="كلمة المرور" required><p id="lm" style="color:var(--er);margin:0"></p><button class="p">دخول</button><button type="button" id="lgl" class="lgl" onclick="setLang()"></button><button type="button" id="lw">نسيت كلمة المرور</button></form></div>
 <script>
@@ -253,7 +264,7 @@ Firestore Rules المقترحة (كل collection لها قواعدها، وال
  Storage Rules: allow read: if request.auth!=null; allow write: if request.auth!=null && request.resource.size<10*1024*1024;
 أول أدمن: سجّل حساباً من التطبيق ثم غيّر role إلى admin يدوياً في Firestore (users/{uid}) مرة واحدة. */
 const APP_URL='',SOON=40; // APP_URL: رابط التطبيق الثابت اللي بيتكتب جوه الـ QR (مثال https://xxx.web.app/) عشان الكروت المطبوعة ما تبطلش لو الدومين اتغير
-const APP_VER='1.2';
+const APP_VER='1.4';
 const aboutHtml=()=>`<div class="abt"><b>عن التطبيق</b><p>مستشفى حميات التل الكبير · نظام الصيانة وإدارة الأصول</p><p>حقوق ملكية هذا التطبيق محفوظة لـ <strong>م/محمود السيد</strong></p><p class="dua">الرجاء الدعاء لوالديه بالرحمة والمغفرة 🤲</p><small>الإصدار ${APP_VER}</small></div>`;
 const CLOUDINARY = {cloud:'', preset:''}; // رفع الملفات: Cloud name + اسم الـ Unsigned upload preset من لوحة Cloudinary (مش سرّية)
 let FIREBASE_CONFIG = (window.FB_CONFIG&&window.FB_CONFIG.apiKey&&!/^PASTE/.test(window.FB_CONFIG.apiKey))?window.FB_CONFIG:null; // {apiKey:"...",authDomain:"...",projectId:"...",storageBucket:"...",appId:"..."}
@@ -270,14 +281,14 @@ let ME={name:'وضع تجريبي',role:'admin',email:'demo'},LIVE=false,DB,FS,A
 const can=a=>PERM[ME.role]==='*'||PERM[ME.role].split(' ').includes(a)||!!(ME.perms&&ME.perms[a]);
 const $=s=>document.querySelector(s);
 const dh=t=>`<div class="dh"><h3>${t}</h3><button type="button" class="dx" onclick="$('#dlg').close()" aria-label="إغلاق">${ic('x')}</button></div>`;
-const safeUrl=u=>/^(https:\/\/|data:image\/|data:application\/pdf|blob:)/i.test(String(u||''))?u:'#';
+const safeUrl=u=>{u=String(u||'');if(u.startsWith('pending:'))return PENDURL[u.slice(8)]||'#';return /^(https:\/\/|data:image\/|data:application\/pdf|blob:)/i.test(u)?u:'#'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nz=s=>String(s??'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const nk=s=>nz(s).replace(/[\s\-_.()\/]/g,'');
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const addDays=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
 const isD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
-function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
+function toast(m,type){const t=$('#toast');clearTimeout(t._h);t.textContent=m;const er=type==='er'||(!type&&/تعذر|فشل|خطأ|غلط|غير مسموح|مرفوض|ممنوع|مقفول|لازم|اكتب|اختار|ما اتنزلش|مش Unsigned|❌/.test(String(m)));t.className='on '+(er?'er':type==='wn'?'wn':'ok');try{if(!t.matches(':popover-open'))t.showPopover()}catch(e){}t._h=setTimeout(()=>{t.className='';try{t.hidePopover()}catch(e){}},er?7000:4200)}
 function fd(v){if(v instanceof Date&&!isNaN(v))return new Date(v.getTime()-v.getTimezoneOffset()*6e4).toISOString().slice(0,10);const s=String(v??'').trim();if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:s}
 
 /* ===== طبقة البيانات: Firestore أو تخزين محلي (IndexedDB) قبل الربط ===== */
@@ -290,16 +301,16 @@ function localDB(){let L={},N=0;const save=()=>idbSet(L).catch(()=>{});const mk=
 async function initDB(){
  if(!FIREBASE_CONFIG&&/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)){try{const r=await fetch('/__/firebase/init.json',{cache:'no-store'});if(r.ok){const c=await r.json();if(c&&c.apiKey&&c.projectId)FIREBASE_CONFIG=c}}catch(e){}}
  if(!FIREBASE_CONFIG){if(!['localhost','127.0.0.1','[::1]',''].includes(location.hostname)){document.body.innerHTML='<div style="font:16px Tahoma;padding:40px;text-align:center;direction:rtl">⚠️ النظام غير مُهيّأ: لم يتم ربط قاعدة البيانات (FIREBASE_CONFIG). تواصل مع مسؤول النظام.</div>';throw new Error('FIREBASE_CONFIG missing')}DB=localDB();await DB.init();return false}
- const ld=f=>new Promise((r,j)=>{const s=document.createElement('script');s.src=`firebase-${f}-compat.js`;s.onload=r;s.onerror=j;document.head.append(s)});await ld('app');await Promise.all(['firestore','auth'].map(ld));
+ await Promise.all(['app','firestore','auth'].map(f=>new Promise((r,j)=>{const s=document.createElement('script');s.src=`firebase-${f}-compat.js`;s.async=false;s.onload=r;s.onerror=j;document.head.append(s)})));
  firebase.initializeApp(FIREBASE_CONFIG);FS=firebase.firestore();FS.enablePersistence({synchronizeTabs:true}).catch(()=>{});AUTH=firebase.auth();
- DB={async list(c,n){let q=FS.collection(c);if(n)q=q.orderBy('t','desc').limit(n);return(await q.get()).docs.map(d=>({...d.data(),id:d.id}))},async add(c,o){return(await FS.collection(c).add(o)).id},
-  async addMany(c,a){const ids=[];for(let i=0;i<a.length;i+=400){const b=FS.batch();a.slice(i,i+400).forEach(o=>{const r=FS.collection(c).doc();ids.push(r.id);b.set(r,o)});await b.commit()}return ids},
-  async update(c,id,o){await FS.collection(c).doc(id).set(o,{merge:true})},async remove(c,id){await FS.collection(c).doc(id).delete()}};return true}
+ DB={async list(c,n){let q=FS.collection(c);if(n)q=q.orderBy('t','desc').limit(n);return(await q.get()).docs.map(d=>({...d.data(),id:d.id}))},async add(c,o){const r=FS.collection(c).doc();await W(r.set(o));return r.id},
+  async addMany(c,a){const ids=[];for(let i=0;i<a.length;i+=400){const b=FS.batch();a.slice(i,i+400).forEach(o=>{const r=FS.collection(c).doc();ids.push(r.id);b.set(r,o)});await W(b.commit())}return ids},
+  async update(c,id,o){await W(FS.collection(c).doc(id).set(o,{merge:true}))},async remove(c,id){await W(FS.collection(c).doc(id).delete())}};return true}
 let LS=[],UNSUB;const stopLive=()=>{LS.forEach(f=>f());LS=[];UNSUB&&UNSUB();UNSUB=null};
 async function loadSettings(){try{const a=(await DB.list('settings')).find(x=>x.id==='app');if(a&&a.cld){CLOUDINARY.cloud=a.cld.cloud||CLOUDINARY.cloud;CLOUDINARY.preset=a.cld.preset||CLOUDINARY.preset}}catch(e){}}
-function cldForm(){form('إعداد رفع الملفات (Cloudinary)',[{k:'cloud',l:'Cloud name',r:1,w:1},{k:'preset',l:'Upload preset (Unsigned)',r:1,w:1}],CLOUDINARY,async o=>{const c={cloud:o.cloud.trim(),preset:o.preset.trim()};await DB.update('settings','app',{cld:c});Object.assign(CLOUDINARY,c);toast('تم حفظ إعداد رفع الملفات')})}
+function cldForm(){form('إعداد رفع الملفات (Cloudinary)',[{k:'cloud',l:'Cloud name',r:1,w:1},{k:'preset',l:'Upload preset (Unsigned)',r:1,w:1}],CLOUDINARY,async o=>{const c={cloud:o.cloud.trim(),preset:o.preset.trim()};await DB.update('settings','app',{cld:c});Object.assign(CLOUDINARY,c);toast('تم حفظ إعداد رفع الملفات')},'<button type="button" onclick="cldTest()">اختبار الرفع</button>')}
 async function load(){loadSettings();const C=['departments','equipment','workorders','kb','docs','places','dreports','years'];if(!LIVE){for(const c of C)S[c]=await DB.list(c);return}
- stopLive();await Promise.all(C.map(c=>new Promise(res=>{let first=1;LS.push(FS.collection(c).onSnapshot(sn=>{S[c]=sn.docs.map(d=>({...d.data(),id:d.id}));if(first){first=0;res()}else if(!$('#dlg').open&&AUTH.currentUser)render()},()=>res()))})))}
+ stopLive();await Promise.race([new Promise(r=>setTimeout(r,1500)),Promise.all(C.map(c=>new Promise(res=>{let first=1;LS.push(FS.collection(c).onSnapshot(sn=>{S[c]=sn.docs.map(d=>({...d.data(),id:d.id}));if(first){first=0;res()}else if(!$('#dlg').open&&AUTH.currentUser)render()},()=>res()))})))])}
 /* سجل التدقيق: كل إضافة/تعديل/حذف يتسجل باسم المستخدم */
 async function log(a,c,o,det){if(c==='audit')return;try{await DB.add('audit',{t:new Date().toISOString(),u:ME.email,uid:ME.uid||'',a,c,l:(o&&(o.code||o.name||o.email||o.title))||'',id:(o&&o.id)||'',d:det||''})}catch(e){}}
 const diffStr=(b,o)=>Object.keys(o).filter(k=>!['files','counters','extra','created'].includes(k)&&JSON.stringify(b[k]??'')!==JSON.stringify(o[k]??'')).map(k=>`${k}: ${String(b[k]??'—').slice(0,30)} → ${String(o[k]??'—').slice(0,30)}`).join(' | ').slice(0,500);
@@ -310,7 +321,8 @@ const dep=id=>S.departments.find(d=>d.id===id)||{};
 const eq=id=>S.equipment.find(e=>e.id===id)||{};
 const isOver=w=>w.type==='pm'&&w.status!=='done'&&w.due&&w.due<today();
 const go=(h,f={})=>{Object.assign(F,{q:'',d:'',w:'',c:''},f);navTo('#/'+h)};
-function qr(t,n=4){qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,String(t).length>120?'L':'M');q.addData(String(t));q.make();return q.createSvgTag(n,0)}
+const QR_BASE=String(window.QR_BASE||'https://homyat.vercel.app').replace(/\/+$/,'');const qrUrl=e=>QR_BASE+'/d/'+e.id;
+function qr(t,n=4){qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,String(t).length>120?'L':'Q');q.addData(String(t));q.make();return q.createSvgTag(n,4*n)}
 function eqText(e,mini){const dn=(dep(e.deptId)||{}).name,mm=[e.mfr,e.model].filter(Boolean).join(' '),ct=[e.contract,e.contractEnd&&('حتى '+e.contractEnd)].filter(Boolean).join(' ');
  const L=mini?['الجهاز: '+(e.name||''),'الكود: '+(e.code||''),dn&&'القسم: '+dn,e.serial&&'المسلسل: '+e.serial]:['الجهاز: '+(e.name||''),'الكود: '+(e.code||''),dn&&'القسم: '+dn,mm&&'الماركة/الموديل: '+mm,e.serial&&'المسلسل: '+e.serial,e.warranty&&'الضمان حتى: '+e.warranty,ct&&'التعاقد: '+ct];
  return L.filter(Boolean).join('\n')}
@@ -324,7 +336,8 @@ function form(title,fields,v,onSave,extra=''){const d=$('#dlg');
  :`<input name="${f.k}" type="${f.t||'text'}" value="${f.t==='password'?'':esc(v[f.k])}" ${f.r?'required':''} ${f.t==='number'?'step="any"':''}>`}</label>`).join('')}
  <div class="bt w"><button type="button" onclick="$('#dlg').close()">إلغاء</button>${extra}<button class="p">حفظ</button></div></form>`;
  d.querySelector('form').onsubmit=async e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));fields.filter(f=>f.t==='number').forEach(f=>o[f.k]=o[f.k]===''?null:+o[f.k]);
-  try{await onSave(o);d.close();render()}catch(x){toast(x.message)}};d.showModal()}
+  const sb=e.target.querySelector('button.p'),sv=sb.textContent;if(sb.disabled)return;ED_STAT={a:0,b:0};sb.disabled=true;sb.textContent='جاري الحفظ...';
+  try{await onSave(o);d.close();render()}catch(x){toast(x.message);sb.disabled=false;sb.textContent=sv}};d.showModal()}
 const dopts=()=>S.departments.map(d=>[d.id,d.name]);
 const eopts=()=>S.equipment.map(e=>[e.id,`${e.code} — ${e.name}${e.serial?' · S/N '+e.serial:''}`]);
 
@@ -348,10 +361,10 @@ function filt(){const t=nz(F.q).split(/\s+/).filter(Boolean);return S.equipment.
  &&t.every(w=>nz([e.name,e.code,e.mfr,e.model,e.serial,e.room,e.contract,...Object.values(e.extra||{})].join(' ')).includes(w)))}
 function profile(id){const e=eq(id);if(!e.id)return;const DOCS=S.docs.filter(d=>d.eqId===id&&!d.tid).sort((a,b)=>(a.date||'')<(b.date||'')?1:-1),h=S.workorders.filter(w=>w.eqId===id).sort((a,b)=>(a.opened||'')<(b.opened||'')?1:-1);
  const k=S.kb.filter(x=>x.mfr&&nk(x.mfr)===nk(e.mfr)&&nk(x.model)===nk(e.model));const d=$('#dlg');
- d.innerHTML=`${dh(esc(e.name))}<div class="pf"><div>${qr(eqText(eq(id)))}</div><div><b>${esc(e.code)}</b> · ${esc(dep(e.deptId).name)} · عدد ${e.qty||1}<br>${esc(e.mfr)} ${esc(e.model)} · S/N ${esc(e.serial)}<br>${esc(e.room)} · ${esc(e.supplier)}<br>
+ d.innerHTML=`${dh(esc(e.name))}<div class="pf"><div>${qr(qrUrl(eq(id)),5)}</div><div><b>${esc(e.code)}</b> · ${esc(dep(e.deptId).name)} · عدد ${e.qty||1}<br>${esc(e.mfr)} ${esc(e.model)} · S/N ${esc(e.serial)}<br>${esc(e.room)} · ${esc(e.supplier)}<br>
  <span class="t">${ST[e.status]}</span> ${e.critical==='yes'?'<span class="t er">حرج</span>':''}<br>الضمان: ${wTag(e.warranty)}<br>التعاقد: ${esc(e.contract||'—')} ${e.contractEnd?wTag(e.contractEnd):''}<br>${esc(e.notes)}</div></div>
  ${Object.keys(e.extra||{}).length?`<h4>بيانات إضافية من الملف</h4>${Object.entries(e.extra).map(([a,b])=>`<div>${esc(a)}: ${esc(b)}</div>`).join('')}`:''}
- <h4>المستندات والخطابات (${DOCS.length})</h4>${DOCS.map(d=>docItem(d,'p')).join('')}${(e.files||[]).map((f,i)=>`<div><a href="${esc(safeUrl(f.u))}" target="_blank" rel="noopener">${esc(f.n)}</a>${can('edit')?` <button class="d" type="button" onclick="delAttach('${id}',${i})">حذف</button>`:''}</div>`).join('')}${DOCS.length||(e.files||[]).length?'':'<div>لا يوجد</div>'}${can('wo')?`<button type="button" onclick="docPick('${id}','','','p')">+ رفع صور خطابات / مذكرات</button>`:''}
+ <h4>المستندات والخطابات (${DOCS.length})</h4>${DOCS.map(d=>docItem(d,'p')).join('')}${(e.files||[]).map((f,i)=>`<div><a href="${esc(safeUrl(f.u))}" target="_blank" rel="noopener">${esc(f.n)}</a>${pendTag(f.u)}${can('edit')?` <button class="d" type="button" onclick="delAttach('${id}',${i})">حذف</button>`:''}</div>`).join('')}${DOCS.length||(e.files||[]).length?'':'<div>لا يوجد</div>'}${can('wo')?`<button type="button" onclick="docPick('${id}','','','p')">+ رفع صور خطابات / مذكرات</button>`:''}
  <h4>سجل الصيانة والأعطال (${h.length}) · أعطال: ${h.filter(w=>w.type==='fault').length}</h4>${h.map(w=>`<div class="tk">${esc(w.opened)} · ${w.type==='pm'?'وقائية':'عطل'} · ${WS[w.status]} · ${esc(w.desc)}${w.diag?' — الإجراء: '+esc(w.diag):''}${w.closed?' · تمت: '+esc(w.closed):''}${S.docs.filter(d=>d.tid===w.id).map(d=>docItem(d,'p')).join('')}</div>`).join('')||'<div>لا يوجد</div>'}
  <h4>معرفة فنية لنفس الموديل (${k.length})</h4>${k.map(x=>`<div>${kbTag(x)} <b>${esc(x.title)}</b> — ${esc(x.fix)}</div>`).join('')||'<div>لا يوجد</div>'}
  <div class="bt s"><button onclick="$('#dlg').close()">إغلاق</button>${can('edit')?`<button onclick="equipForm(eq('${id}'))">تعديل</button>`:''}${can('wo')?`<button onclick="woForm({eqId:'${id}'})">تذكرة صيانة</button>`:''}<button onclick="printCards([eq('${id}')])">طباعة كارت</button>${ME.role==='admin'?`<button class="d" onclick="if(confirm('نقل الجهاز للأرشيف (خارج الخدمة)؟ سجل الصيانة هيفضل محفوظ'))upd('equipment','${id}',{status:'retired'}).then(()=>{$('#dlg').close();render()})">أرشفة</button>`:''}</div>`;d.showModal()}
@@ -540,7 +553,7 @@ async function scanOpen(mode){SCAN.mode=mode;const d=$('#dlg');
   SCAN.t=setInterval(async()=>{if(busy)return;busy=1;try{const r=await bd.detect(v);if(r.length)scanHit(r[0].rawValue)}catch(e){}busy=0},350)}
  catch(e){$('#sm').textContent='تعذر فتح الكاميرا. اسمح بالإذن وتأكد إن الموقع على https'}}
 function scanStop(){clearInterval(SCAN.t);SCAN.s&&SCAN.s.getTracks().forEach(t=>t.stop());SCAN.s=null}
-function scanHit(t){t=String(t);const m=t.match(/#\/e\/([^\s?#]+)/),cm=t.match(/الكود\s*:\s*([^\n\r]+)/);let e=m?S.equipment.find(x=>x.id===m[1]):null;if(!e&&cm)e=S.equipment.find(x=>x.code===cm[1].trim());if(!e)e=S.equipment.find(x=>x.code===t.trim());
+function scanHit(t){t=String(t);const m=t.match(/#\/e\/([^\s?#]+)/)||t.match(/\/d\/([A-Za-z0-9]{10,40})/),cm=t.match(/الكود\s*:\s*([^\n\r]+)/);let e=m?S.equipment.find(x=>x.id===m[1]):null;if(!e&&cm)e=S.equipment.find(x=>x.code===cm[1].trim());if(!e)e=S.equipment.find(x=>x.code===t.trim());
  if(!e){$('#sm').textContent='الكود ده مش متسجل: '+t;return}
  if(SCAN.mode==='inv'){INV.f.add(e.id);if(navigator.vibrate)navigator.vibrate(60);$('#sm').textContent='تم: '+e.code+' - '+e.name;return}
  scanStop();$('#dlg').close();profile(e.id)}
@@ -591,7 +604,7 @@ const EXPORTS={gen:()=>xl('الصيانة-العامة',[['الخانة','تشم
  deps:()=>F.dt==='gen'?EXPORTS.gen():xl('الأقسام',[['القسم','البادئة','عدد الأجهزة','عطلانة حالياً','عدد المستندات'],...S.departments.map(d=>{const l=S.equipment.filter(e=>e.deptId===d.id);return[d.name,d.prefix,l.reduce((a,e)=>a+(e.qty||1),0),l.filter(e=>e.status==='faulty').length,S.docs.filter(x=>x.deptId===d.id).length]})]),
  kb:()=>xl('المعرفة-الفنية',[['الماركة','الموديل','العطل / الكود','الأعراض','السبب','الإصلاح','المصدر','الحالة'],...S.kb.map(x=>[x.mfr||'',x.model||'',x.title||'',x.symptoms||'',x.cause||'',x.fix||'',x.src||'',x.status==='approved'?'معتمد':'غير موثق'])]),
  audit:()=>xl('سجل-التدقيق',[['التاريخ','المستخدم','العملية','النوع','البند','التفاصيل'],...S.audit.map(a=>[(a.t||'').replace('T',' ').slice(0,16),a.u||'',a.a||'',CN[a.c]||a.c||'',a.l||'',a.d||''])])};
-const docItem=(d,m)=>`<div class="dc">${(d.mime||'').startsWith('image/')?`<a href="${esc(safeUrl(d.url))}" target="_blank" rel="noopener"><img src="${esc(safeUrl(d.url))}" alt="" loading="lazy"></a>`:`<a class="fi" href="${esc(safeUrl(d.url))}" target="_blank" rel="noopener">${ic('file-text')}</a>`}<div><b>${esc(d.title||d.name)}</b><span>${esc(d.date||'')}${d.kind==='quote'?' · عرض سعر':d.kind==='letter'?' · خطاب':''}${d.num?' · رقم السرك '+esc(d.num):''}${d.ldate?' · تاريخ '+esc(d.ldate):''}${m==='a'&&d.eqId?' · '+esc(eq(d.eqId).code||''):''}${d.tid?' · تذكرة':''}</span></div><div class="da">${can('wo')?`<button type="button" onclick="docRename('${d.id}','${m}')">تسمية</button>`:''}<button type="button" onclick="printDoc('${d.id}')">طباعة</button><a class="bt2" href="${esc(safeUrl(d.url))}" download="${esc(d.name||'file')}" target="_blank" rel="noopener">تنزيل</a>${can('edit')?`<button class="d" type="button" onclick="docDel('${d.id}','${m}')">حذف</button>`:''}</div></div>`;
+const docItem=(d,m)=>`<div class="dc">${(d.mime||'').startsWith('image/')?`<a href="${esc(safeUrl(d.url))}" target="_blank" rel="noopener"><img src="${esc(safeUrl(d.url))}" alt="" loading="lazy"></a>`:`<a class="fi" href="${esc(safeUrl(d.url))}" target="_blank" rel="noopener">${ic('file-text')}</a>`}<div><b>${esc(d.title||d.name)}${pendTag(d.url)}</b><span>${esc(d.date||'')}${d.kind==='quote'?' · عرض سعر':d.kind==='letter'?' · خطاب':''}${d.num?' · رقم السرك '+esc(d.num):''}${d.ldate?' · تاريخ '+esc(d.ldate):''}${m==='a'&&d.eqId?' · '+esc(eq(d.eqId).code||''):''}${d.tid?' · تذكرة':''}</span></div><div class="da">${can('wo')?`<button type="button" onclick="docRename('${d.id}','${m}')">تسمية</button>`:''}<button type="button" onclick="printDoc('${d.id}')">طباعة</button><a class="bt2" href="${esc(safeUrl(d.url))}" download="${esc(d.name||'file')}" target="_blank" rel="noopener">تنزيل</a>${can('edit')?`<button class="d" type="button" onclick="docDel('${d.id}','${m}')">حذف</button>`:''}</div></div>`;
 const SCANFX=true; /* تحسين تلقائي لأي صورة تترفع (يشيل الظل ويبيّض الورقة) - غيّرها false لإلغائه */
 async function scanFx(f){if(!SCANFX||!(f.type||'').startsWith('image/'))return f;
  try{const bm=await createImageBitmap(f),k=Math.min(1,2000/Math.max(bm.width,bm.height)),w=Math.round(bm.width*k),h=Math.round(bm.height*k),mk=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c},c=mk(w,h),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bm,0,0,w,h);
@@ -600,35 +613,131 @@ async function scanFx(f){if(!SCANFX||!(f.type||'').startsWith('image/'))return f
   const A=x.getImageData(0,0,w,h),a=A.data,b=bx.getImageData(0,0,w,h).data;
   for(let i=0;i<a.length;i+=4){const g=.299*a[i]+.587*a[i+1]+.114*a[i+2],l=.299*b[i]+.587*b[i+1]+.114*b[i+2]+1;let v=g/(l*1.08)*255;v=(v-35)*(255/(225-35));v=v<0?0:v>255?255:v;a[i]=a[i+1]=a[i+2]=v}
   x.putImageData(A,0,0);const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));return bl?new File([bl],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f}catch(e){return f}}
-async function cldUpload(f){
+const cldHint=m=>/whitelisted for unsigned/i.test(m)?'الـ Upload preset مش Unsigned: افتحه في Cloudinary وغيّر Signing mode إلى Unsigned ثم Save':/preset.*(not found|invalid)|invalid.*preset/i.test(m)?'اسم الـ Upload preset غلط أو مش موجود (راجع الحروف الكبيرة والصغيرة)':/cloud_name|invalid cloud/i.test(m)?'اسم الـ Cloud name غلط':/format.*not allowed|not allowed.*format|invalid image file/i.test(m)?'الصيغة مش مسموحة في الـ preset (Allowed formats)':/failed to fetch|network/i.test(m)?'تعذر الاتصال بـ Cloudinary (الإنترنت أو حجب الاتصال)':m;
+async function cldUpload(f){try{return await cldUpload0(f)}catch(e){throw Error(cldHint(e.message))}}
+async function cldTest(){const f=document.querySelector('#dlg form'),cloud=f.cloud.value.trim(),preset=f.preset.value.trim();if(!cloud||!preset)return toast('اكتب Cloud name واسم الـ preset الأول');
+ toast('جاري اختبار الرفع...');const c=document.createElement('canvas');c.width=c.height=8;c.getContext('2d').fillRect(0,0,8,8);const bl=await new Promise(r=>c.toBlob(r,'image/png'));
+ const fd=new FormData();fd.append('file',bl,'homyat-test.png');fd.append('upload_preset',preset);
+ try{const r=await fetch('https://api.cloudinary.com/v1_1/'+encodeURIComponent(cloud)+'/image/upload',{method:'POST',body:fd}),j=await r.json().catch(()=>({}));
+  if(r.ok&&j.secure_url)return toast('✅ الرفع شغّال: اترفع ملف تجريبي '+(j.public_id||'')+' وهتلاقيه في Media Library',  'ok');
+  throw Error((j.error&&j.error.message)||('خطأ '+r.status))}catch(e){toast('❌ '+cldHint(e.message),'er')}}
+async function cldUpload0(f){
  if(!CLOUDINARY.cloud||!CLOUDINARY.preset)throw Error('رفع الملفات محتاج إعداد Cloudinary (CLOUDINARY في index.html)');
  const fd=new FormData();fd.append('file',f,f.name||'file');fd.append('upload_preset',CLOUDINARY.preset);
  const r=await fetch('https://api.cloudinary.com/v1_1/'+encodeURIComponent(CLOUDINARY.cloud)+'/auto/upload',{method:'POST',body:fd}),j=await r.json().catch(()=>({}));
  if(!r.ok||!j.secure_url)throw Error((j.error&&j.error.message)||'فشل الرفع');
  return{url:j.secure_url,path:'',mime:f.type}}
+
+/* ===== محرر الصور قبل الرفع: قص + تدوير + تحسين/مسح ضوئي، ثم حفظ بصيغة WebP ===== */
+const ED_ON=true;let ED_AUTO=null,ED_STAT={a:0,b:0};
+const EDM=[['orig','الأصل'],['enh','تحسين'],['scan','مسح ضوئي'],['bw','أبيض وأسود']];
+const edMk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return c};
+const edFmt=n=>n>=1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round(n/1024))+'KB';
+function edSaved(){const t=ED_STAT;ED_STAT={a:0,b:0};return t.a&&t.b&&t.b<t.a?' — الحجم من '+edFmt(t.a)+' لـ '+edFmt(t.b):''}
+function edFilter(c,mode){
+ if(mode==='orig')return c;
+ const w=c.width,h=c.height,x=c.getContext('2d',{willReadFrequently:true}),A=x.getImageData(0,0,w,h),a=A.data;
+ if(mode==='enh'){const H=[new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)];
+  for(let i=0;i<a.length;i+=4){H[0][a[i]]++;H[1][a[i+1]]++;H[2][a[i+2]]++}
+  const n=w*h,lo=[0,0,0],hi=[255,255,255];
+  for(let k=0;k<3;k++){let t=0;for(let v=0;v<256;v++){t+=H[k][v];if(t>=n*.01){lo[k]=v;break}}t=0;for(let v=255;v>=0;v--){t+=H[k][v];if(t>=n*.01){hi[k]=v;break}}if(hi[k]-lo[k]<30){lo[k]=0;hi[k]=255}}
+  for(let i=0;i<a.length;i+=4)for(let k=0;k<3;k++){const v=(a[i+k]-lo[k])*255/(hi[k]-lo[k]);a[i+k]=v<0?0:v>255?255:v}}
+ else{const sm=edMk(Math.max(8,w>>5),Math.max(8,h>>5)),sx=sm.getContext('2d');sx.imageSmoothingQuality='high';sx.drawImage(c,0,0,sm.width,sm.height);
+  const bg=edMk(w,h),bx=bg.getContext('2d',{willReadFrequently:true});bx.imageSmoothingQuality='high';bx.drawImage(sm,0,0,w,h);const b=bx.getImageData(0,0,w,h).data;
+  for(let i=0;i<a.length;i+=4){const g=.299*a[i]+.587*a[i+1]+.114*a[i+2],l=.299*b[i]+.587*b[i+1]+.114*b[i+2]+1;let v=g/(l*1.08)*255;v=(v-35)*(255/(225-35));v=v<0?0:v>255?255:v;if(mode==='bw')v=v<165?0:255;a[i]=a[i+1]=a[i+2]=v}}
+ x.putImageData(A,0,0);return c}
+function edRender(st,max){
+ const W=st.bm.width,H=st.bm.height,r=st.rot%360,sw=r===90||r===270?H:W,sh=r===90||r===270?W:H,k=Math.min(1,max/Math.max(sw,sh)),rc=edMk(Math.round(sw*k),Math.round(sh*k)),x=rc.getContext('2d');
+ x.translate(rc.width/2,rc.height/2);x.rotate(r*Math.PI/180);x.drawImage(st.bm,-W*k/2,-H*k/2,W*k,H*k);
+ let out=rc;if(st.crop){const [cx,cy,cw,ch]=st.crop,o=edMk(Math.round(rc.width*cw),Math.round(rc.height*ch));o.getContext('2d').drawImage(rc,rc.width*cx,rc.height*cy,rc.width*cw,rc.height*ch,0,0,o.width,o.height);out=o}
+ return edFilter(out,st.mode)}
+async function edBlob(c,mode){let bl=await new Promise(r=>c.toBlob(r,'image/webp',mode==='bw'?.7:.8));if(!bl||bl.type!=='image/webp')bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return bl}
+const edFile=(bl,f)=>{const o=new File([bl],(f.name||'image').replace(/\.\w+$/,'')+(bl.type==='image/webp'?'.webp':'.jpg'),{type:bl.type});o._ed=1;ED_STAT.a+=f.size;ED_STAT.b+=o.size;return o};
+async function edBitmap(f){try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){try{return await createImageBitmap(f)}catch(e2){return null}}}
+async function edApply(f,mode){const bm=await edBitmap(f);if(!bm)return f;const bl=await edBlob(edRender({bm,rot:0,crop:null,mode},2000),mode);return bl?edFile(bl,f):f}
+async function edPrep(f){const t=f.type||'';if(!t.startsWith('image/')||f._ed)return f;
+ if(ED_ON&&!/svg|gif/.test(t)){if(ED_AUTO&&ED_AUTO.exp>Date.now())return edApply(f,ED_AUTO.mode);const g=await imgEditor(f);if(!g)throw Error('تم إلغاء رفع الصورة');return g}
+ return toWebp(await scanFx(f))}
+function imgEditor(f){return new Promise(async res=>{
+ const bm=await edBitmap(f);if(!bm)return res(f);
+ let mode='scan';try{mode=localStorage.getItem('edMode')||'scan'}catch(e){}
+ const st={bm,rot:0,crop:null,mode},d=document.createElement('dialog');d.className='ed';let done=0;
+ d.innerHTML=`<div class="dh"><h3>تعديل الصورة قبل الرفع</h3><button type="button" class="dx" id="ed_x" aria-label="إغلاق">${ic('x')}</button></div>
+  <div class="edw"><div class="edc"><canvas id="ed_cv"></canvas><div id="ed_ov"></div></div></div>
+  <p class="sub" id="ed_i"></p>
+  <div class="edm">${EDM.map(([k,l])=>`<button type="button" data-m="${k}">${l}</button>`).join('')}</div>
+  <div class="edm"><button type="button" id="ed_l">⟲ تدوير</button><button type="button" id="ed_r">⟳ تدوير</button><button type="button" id="ed_rc">إعادة ضبط القص</button></div>
+  <p class="sub">اسحب على الصورة لتحديد المنطقة اللي عايز تقصّها. «مسح ضوئي» بيشيل الظل ويبيّض الورقة وجاهز للطباعة. الحفظ بصيغة WebP لتوفير المساحة.</p>
+  <label class="edk"><input type="checkbox" id="ed_all"> تطبيق نفس الإعداد على باقي الصور (بدون فتح المحرر)</label>
+  <div class="bt"><button type="button" id="ed_c">إلغاء</button><button type="button" id="ed_o">استخدام الصورة كما هي</button><button class="p" type="button" id="ed_ok">تطبيق ورفع</button></div>`;
+ document.body.appendChild(d);const q=s=>d.querySelector(s),cv=q('#ed_cv'),ov=q('#ed_ov');
+ const info=()=>{const w=cv.width,h=cv.height;q('#ed_i').textContent='الأصل: '+edFmt(f.size)+' · '+bm.width+'×'+bm.height+(st.crop?' · بعد القص تقريبًا '+Math.round(bm.width*(st.rot%180?st.crop[3]:st.crop[2]))+'×'+Math.round(bm.height*(st.rot%180?st.crop[2]:st.crop[3])):'')};
+ const rect=()=>{ov.innerHTML=st.crop?`<div class="edr" style="left:${st.crop[0]*100}%;top:${st.crop[1]*100}%;width:${st.crop[2]*100}%;height:${st.crop[3]*100}%"></div>`:''};
+ const draw=()=>{const pv=edRender({...st,crop:null},900);cv.width=pv.width;cv.height=pv.height;cv.getContext('2d').drawImage(pv,0,0);d.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===st.mode));rect();info()};
+ d.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;try{localStorage.setItem('edMode',st.mode)}catch(e){}draw()});
+ q('#ed_l').onclick=()=>{st.rot=(st.rot+270)%360;st.crop=null;draw()};q('#ed_r').onclick=()=>{st.rot=(st.rot+90)%360;st.crop=null;draw()};q('#ed_rc').onclick=()=>{st.crop=null;rect();info()};
+ let p0=null;const pos=e=>{const r=ov.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+ ov.onpointerdown=e=>{ov.setPointerCapture(e.pointerId);p0=pos(e);st.crop=null;rect()};
+ ov.onpointermove=e=>{if(!p0)return;const [x,y]=pos(e),X=Math.min(p0[0],x),Y=Math.min(p0[1],y),W=Math.abs(x-p0[0]),H=Math.abs(y-p0[1]);st.crop=W>.03&&H>.03?[X,Y,W,H]:null;rect()};
+ ov.onpointerup=()=>{p0=null;info()};
+ const fin=async(m,skip)=>{if(done)return;done=1;const ok=q('#ed_ok');ok.disabled=true;ok.textContent='جاري التجهيز...';
+  try{if(skip){st.mode='orig';st.crop=null;st.rot=0}
+   if(q('#ed_all').checked)ED_AUTO={mode:st.mode,exp:Date.now()+12e4};
+   const bl=await edBlob(edRender(st,2000),st.mode);const out=bl?edFile(bl,f):f;bm.close&&bm.close();d.close();res(out)}catch(e){bm.close&&bm.close();d.close();res(f)}};
+ q('#ed_ok').onclick=()=>fin();q('#ed_o').onclick=()=>fin(0,1);
+ const cancel=()=>{if(done)return;done=1;bm.close&&bm.close();d.close();res(null)};
+ q('#ed_c').onclick=cancel;q('#ed_x').onclick=cancel;d.addEventListener('close',()=>{d.remove();if(!done){done=1;res(null)}});d.addEventListener('cancel',e=>{e.preventDefault();cancel()});
+ st.mode=mode;d.showModal();draw()})}
+
 async function toWebp(f){const t=f.type||'';if(!t.startsWith('image/')||/webp|gif|svg/.test(t))return f;
  try{const bm=await createImageBitmap(f),k=Math.min(1,2000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
   const bl=await new Promise(r=>c.toBlob(r,'image/webp',.82));if(!bl||bl.type!=='image/webp'||bl.size>=f.size)return f;return new File([bl],(f.name||'image').replace(/\.\w+$/,'')+'.webp',{type:'image/webp'})}catch(e){return f}}
-async function putFile(f,path){f=await toWebp(await scanFx(f));if(!/^image\/(jpeg|png|webp|gif|bmp|avif|heic|heif)$/.test(f.type||'')&&f.type!=='application/pdf')throw Error('نوع الملف غير مسموح (صور أو PDF فقط)');if(f.size>10*1024*1024)throw Error('الحد الأقصى للملف 10 ميجا');
- if(LIVE)return cldUpload(f);
+
+/* ===== العمل بدون إنترنت: اللي بتكتبه بيتحفظ كمسودة على الجهاز وبيترفع أول ما الإنترنت يرجع ===== */
+const PEND={n:0},PENDURL={};let STASHED=0,OBSYNC=0;
+const OB={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const r=indexedDB.open('homyat-outbox',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+ async tx(m,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('f',m),rq=fn(t.objectStore('f'));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error)})},
+ put(o){return this.tx('readwrite',s=>s.put(o))},all(){return this.tx('readonly',s=>s.getAll())},del(id){return this.tx('readwrite',s=>s.delete(id))}};
+function W(p){PEND.n++;pendUI();let fin=0,late=0;const done=()=>{PEND.n--;pendUI()};
+ p.then(()=>{fin=1;done()},e=>{fin=1;done();if(late)toast('تعذر حفظ بيانات بعد رجوع الاتصال: '+(e&&e.code==='permission-denied'?'مفيش صلاحية':(e&&e.message)||''),'er')});
+ return new Promise((res,rej)=>{p.then(res,rej);setTimeout(()=>{if(!fin){late=1;res();toast(navigator.onLine?'الاتصال بطيء: اتحفظ على جهازك وهيكمل رفعه لوحده':'مفيش إنترنت: اتحفظ كمسودة على جهازك وهيترفع لما الإنترنت يرجع','wn')}},2200)})}
+async function pendUI(){let k=0;try{k=(await OB.all()).length}catch(e){}const off=!navigator.onLine,tot=PEND.n+k;let b=document.getElementById('offb');
+ if(!off&&!tot){if(b)b.hidden=true;return}
+ if(!b){b=document.createElement('div');b.id='offb';b.setAttribute('role','status');document.body.appendChild(b)}
+ b.className=off?'er':'wn';b.textContent=off?(tot?'⚠ مفيش إنترنت — بانتظار الرفع: '+tot+' عنصر، هيترفعوا أول ما الإنترنت يرجع':'⚠ مفيش إنترنت — اللي بتكتبه بيتحفظ على جهازك'):'⏳ بنرفع البيانات... متبقي '+tot;b.hidden=false}
+async function obStash(f){const id='ob'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await OB.put({id,blob:f,name:f.name,type:f.type,size:f.size,t:Date.now()});PENDURL[id]=URL.createObjectURL(f);STASHED++;pendUI();return{url:'pending:'+id,path:'',mime:f.type,pending:true}}
+function saveToast(n,where){const st=STASHED;STASHED=0;if(st)toast('اتحفظ '+n+' ملف كمسودة على جهازك — هيترفعوا لما الإنترنت يرجع','wn');else toast('تم الحفظ — اتحفظ '+n+' ملف'+(where||'')+edSaved())}
+const pendTag=u=>String(u||'').startsWith('pending:')?' <span class="t wn">⏳ بانتظار الرفع</span>':'';
+async function obPatch(tok,url){let n=0;const rp=v=>typeof v==='string'?(v===tok?url:v):Array.isArray(v)?v.map(rp):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,rp(x)])):v;
+ for(const c of ['docs','equipment','workorders','dreports','kb','places','departments']){for(const x of S[c]||[]){if(!JSON.stringify(x).includes(tok))continue;const patch={};for(const k of Object.keys(x)){if(k!=='id'&&JSON.stringify(x[k]).includes(tok))patch[k]=rp(x[k])}if(Object.keys(patch).length){await upd(c,x.id,patch,1);n++}}}return n}
+async function obSync(){if(OBSYNC||!LIVE||!navigator.onLine||!ME||!AUTH.currentUser)return;OBSYNC=1;
+ try{const items=await OB.all();let n=0;
+  for(const it of items){try{const r=await cldUpload(it.blob);await obPatch('pending:'+it.id,r.url);await OB.del(it.id);if(PENDURL[it.id]){URL.revokeObjectURL(PENDURL[it.id]);delete PENDURL[it.id]}n++}catch(e){if(/تعذر الاتصال/.test(e.message)||!navigator.onLine)break;it.err=e.message;await OB.put(it)}}
+  if(n){toast('تم رفع '+n+' ملف كان بانتظار الإنترنت');render()}}finally{OBSYNC=0;pendUI()}}
+async function obInit(){try{(await OB.all()).forEach(i=>PENDURL[i.id]=URL.createObjectURL(i.blob))}catch(e){}pendUI();setTimeout(obSync,2500);if(!window.__obT)window.__obT=setInterval(obSync,30000)}
+addEventListener('online',()=>{toast('رجع الاتصال بالإنترنت — بنرفع البيانات المحفوظة...');pendUI();setTimeout(obSync,800)});
+addEventListener('offline',()=>{toast('مفيش إنترنت — اللي هتكتبه هيتحفظ على جهازك وهيترفع لما يرجع','wn');pendUI()});
+
+async function putFile(f,path){f=await edPrep(f);if(!/^image\/(jpeg|png|webp|gif|bmp|avif|heic|heif)$/.test(f.type||'')&&f.type!=='application/pdf')throw Error('نوع الملف غير مسموح (صور أو PDF فقط)');if(f.size>10*1024*1024)throw Error('الحد الأقصى للملف 10 ميجا');
+ if(LIVE){if(!navigator.onLine)return obStash(f);try{return await cldUpload(f)}catch(e){if(/تعذر الاتصال/.test(e.message))return obStash(f);throw e}}
  return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok({url:fr.result,path:'',mime:f.type});fr.onerror=no;fr.readAsDataURL(f)})}
 function docPick(eqId,tid,deptId,mode){if(!chkYear())return;const i=document.createElement('input');i.type='file';i.multiple=true;i.accept='image/*,application/pdf';i.onchange=()=>docUpload([...i.files],eqId,tid,deptId,mode);i.click()}
-async function docUpload(fs,eqId,tid,deptId,mode){if(!fs.length)return;const did=eq(eqId).deptId||deptId,ti=prompt('عنوان المستند (اختياري) مثل: خطاب للشركة / مذكرة صرف قطع','');if(ti===null)return;toast('جاري الرفع...');
- try{for(const f of fs){const r=await putFile(f,`docs/${did}/${Date.now()}-${f.name}`);await add('docs',{eqId:eqId||'',deptId:did,tid:tid||'',title:ti||f.name,name:f.name,mime:r.mime||f.type,url:r.url,path:r.path,date:today(),by:ME.email})}toast('تم الحفظ')}catch(x){toast('تعذر الرفع: '+x.message)}
+async function docUpload(fs,eqId,tid,deptId,mode){if(!fs.length)return;ED_STAT={a:0,b:0};const did=eq(eqId).deptId||deptId,ti=prompt('عنوان المستند (اختياري) مثل: خطاب للشركة / مذكرة صرف قطع','');if(ti===null)return;toast('جاري الرفع...');
+ try{for(const f of fs){const r=await putFile(f,`docs/${did}/${Date.now()}-${f.name}`);await add('docs',{eqId:eqId||'',deptId:did,tid:tid||'',title:ti||f.name,name:f.name,mime:r.mime||f.type,url:r.url,path:r.path,date:today(),by:ME.email})}saveToast(fs.length)}catch(x){toast('تعذر الرفع: '+x.message)}
  if(mode==='p')profile(eqId);else if(mode==='a')archive(did)}
 async function docDel(id,mode){if(!confirm('حذف المستند؟'))return;const d=S.docs.find(x=>x.id===id);if(!chkYear(d&&yrOf(d)))return;await del('docs',id);if(mode==='p')profile(d.eqId);else if(mode==='a')archive(d.deptId);else if(mode==='g')placeView(d.placeId);else render()}
 function archive(did){const d=dep(did),L=S.docs.filter(x=>x.deptId===did&&(!F.y||yrOf(x)===F.y)).sort((a,b)=>(a.date||'')<(b.date||'')?1:-1),g={};L.forEach(x=>{const k=(x.date||'').slice(0,7)||'بدون تاريخ';(g[k]=g[k]||[]).push(x)});
  $('#dlg').innerHTML=`${dh('أرشيف '+esc(d.name))}<div class="bar">${can('wo')?`<button class="p" type="button" onclick="docPick('','','${did}','a')">+ رفع صور / مستندات</button>`:''}<button type="button" onclick="archXlsx('${did}')">تصدير Excel</button></div>${Object.entries(g).map(([k,l])=>`<h4>${k} (${l.length})</h4>${l.map(x=>docItem(x,'a')).join('')}`).join('')||'<p>الأرشيف فاضي</p>'}`;if(!$('#dlg').open)$('#dlg').showModal()}
 function archXlsx(did){xl('أرشيف-'+(dep(did).name||''),[['التاريخ','العنوان','الجهاز','مرتبط بتذكرة','رفعه','الرابط'],...S.docs.filter(x=>x.deptId===did).map(x=>[x.date||'',x.title||x.name,eq(x.eqId).code||'',x.tid?'نعم':'',x.by||'',(x.url||'').startsWith('data:')?'':x.url])])}
 const HOSP='';let KL=[];
-function qrSvg(t){qrcode.stringToBytes=x=>Array.from(new TextEncoder().encode(x));const q=qrcode(0,'L');q.addData(t,'Byte');q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}"/></svg>`}
+function qrSvg(t){qrcode.stringToBytes=x=>Array.from(new TextEncoder().encode(x));const q=qrcode(0,'Q');q.addData(t,'Byte');q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges"><rect x="-4" y="-4" width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
 const CF=[['mfr','الماركة'],['model','الموديل'],['serial','رقم المسلسل'],['country','بلد الصنع'],['contract','التعاقد'],['warranty','ضمان حتى','date'],['pmCur','الصيانة الحالية','date'],['pmNext','الصيانة القادمة','date'],['pmBy','القائم بالصيانة']];
 function kRows(e,kind){const d=dep(e.deptId).name||'';
  if(kind==='id'){const cw=[e.contract&&('تعاقد: '+e.contract+(e.contractEnd?' حتى '+e.contractEnd:'')),e.warranty&&('ضمان حتى '+e.warranty)].filter(Boolean).join(' | ');return[['القسم',d],['الماركة',e.mfr],['الموديل',e.model],['رقم المسلسل',e.serial],['بلد الصنع',e.country],['تعاقد / ضمان',cw],['الكود',e.code]]}
  const P=S.workorders.filter(w=>w.eqId===e.id&&w.type==='pm'),dn=P.filter(w=>w.status==='done'&&w.closed).sort((a,b)=>a.closed<b.closed?1:-1)[0],nx=P.filter(w=>w.status!=='done'&&w.due).sort((a,b)=>a.due<b.due?-1:1)[0];
  return[['القسم',d],['الماركة',e.mfr],['الموديل',e.model],['رقم المسلسل',e.serial],['تاريخ الصيانة الحالية',e.pmCur||(dn&&dn.closed)],['تاريخ الصيانة القادمة',e.pmNext||(nx&&nx.due)],['القائم بالصيانة',e.pmBy||(dn&&dn.tech)||(nx&&nx.tech)]]}
 function kCard(e,kind){const rows=kRows(e,kind),tx=rows.filter(r=>r[1]).map(r=>r[0]+': '+r[1]).join('\n')+(kind==='id'?'':'\nالكود: '+(e.code||''));
- return`<div class="kcard"><div class="kt">${kind==='id'?'كارت التعريف':'كارت الصيانة الدورية'}${HOSP?`<small>${esc(HOSP)}</small>`:''}</div><div class="kb"><table>${rows.map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1]||'')}</td></tr>`).join('')}</table><div class="kq"><div class="qw">${qrSvg(tx)}</div><small>${esc(e.code||'')}</small></div></div></div>`}
+ return`<div class="kcard"><div class="kt">${kind==='id'?'كارت التعريف':'كارت الصيانة الدورية'}${HOSP?`<small>${esc(HOSP)}</small>`:''}</div><div class="kb"><table>${rows.map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1]||'')}</td></tr>`).join('')}</table><div class="kq"><div class="qw">${qrSvg(qrUrl(e))}</div><small>${esc(e.code||'')}</small></div></div></div>`}
 function printCards(list){KL=list.filter(e=>e.id).sort((a,b)=>(dep(a.deptId).name||'')<(dep(b.deptId).name||'')?-1:(dep(a.deptId).name||'')>(dep(b.deptId).name||'')?1:(a.code||'')<(b.code||'')?-1:1);if(!KL.length)return toast('مفيش أجهزة للطباعة');const n=KL.length;
  $('#dlg').innerHTML=`${dh('طباعة كروت التعريف والصيانة الدورية')}<p>${n} جهاز · لكل جهاز كارت تعريف وكارت صيانة دورية 12×8 سم. الـ QR بيعرض بيانات الكارت لأي موبايل من غير إنترنت ولا تسجيل دخول.</p>
  <div class="bar"><button class="p" type="button" onclick="kitPrint('ls')">A4 عرضي · ٤ كروت بالصفحة (${Math.ceil(n/4)*2} صفحة)</button><button type="button" onclick="kitPrint('pt')">A4 طولي · ٣ كروت (${Math.ceil(n/3)*2} صفحة)</button><button type="button" onclick="kitPrint('card')">كارت بكارت 12×8 (${n*2} صفحة)</button></div>
@@ -653,8 +762,11 @@ function docPage(k){const T=k==='letter',q=nz(F.q||''),R=S.docs.filter(d=>d.kind
 function docForm(k){if(!chkYear())return;const T=k==='letter';
  form(T?'خطاب جديد':'عرض سعر جديد',[{k:'title',l:T?'الموضوع / الجهة':'الشركة / الموضوع',r:1,w:1},...(T?[{k:'num',l:'رقم السرك'},{k:'ldate',l:'تاريخ السرك',t:'date'}]:[{k:'ldate',l:'تاريخ العرض',t:'date'}]),{k:'deptId',l:'القسم',t:'select',o:[['','— بدون —'],...dopts()]},{k:'eqId',l:'الجهاز (اختياري)',t:'select',o:[['','— بدون —'],...eopts()]}],{ldate:today()},
   async o=>{const fs=[...($('#df')?.files||[])];if(!fs.length)throw Error('اختار صورة أو ملف الأول');const did=eq(o.eqId).deptId||o.deptId||'';toast('جاري التحسين والرفع...');
-   for(const f of fs){const r=await putFile(f,`docs/${did||'general'}/${Date.now()}-${f.name}`);await add('docs',{kind:k,title:o.title,num:o.num||'',ldate:o.ldate||'',eqId:o.eqId||'',deptId:did,tid:'',name:f.name,mime:r.mime||f.type,url:r.url,path:r.path,date:today(),by:ME.email})}toast('تم الحفظ')},
-  '<input type="file" id="df" multiple accept="image/*,application/pdf">')}
+   for(const f of fs){const r=await putFile(f,`docs/${did||'general'}/${Date.now()}-${f.name}`);await add('docs',{kind:k,title:o.title,num:o.num||'',ldate:o.ldate||'',eqId:o.eqId||'',deptId:did,tid:'',name:f.name,mime:r.mime||f.type,url:r.url,path:r.path,date:today(),by:ME.email})}saveToast(fs.length,' في '+(T?'الخطابات':'عروض الأسعار'))},
+  '<input type="file" id="df" multiple accept="image/*,application/pdf">');docDevFilter()}
+function docDevFilter(){const d=$('#dlg'),ds=d.querySelector('[name=deptId]'),es=d.querySelector('[name=eqId]');if(!ds||!es)return;
+ const fill=()=>{const v=ds.value,cur=es.value,l=S.equipment.filter(e=>!v||e.deptId===v);es.innerHTML='<option value="">— بدون —</option>'+l.map(e=>`<option value="${esc(e.id)}">${esc(e.code+' — '+e.name+(e.serial?' · S/N '+e.serial:''))}</option>`).join('');if(l.some(e=>e.id===cur))es.value=cur};
+ ds.onchange=fill;es.onchange=()=>{const e=eq(es.value);if(e.id&&e.deptId&&ds.value!==e.deptId)ds.value=e.deptId};fill()}
 async function docRename(id,mode){const d=S.docs.find(x=>x.id===id);if(!d||!chkYear(yrOf(d)))return;const t=prompt('اسم الملف / العنوان',d.title||d.name||'');if(t===null)return;await upd('docs',id,{title:t.trim()||d.name});if(mode==='p')profile(d.eqId);else if(mode==='a')archive(d.deptId);else if(mode==='g')placeView(d.placeId);else render()}
 function printDoc(id){const d=S.docs.find(x=>x.id===id);if(!d)return;if(!(d.mime||'').startsWith('image/'))return window.open(d.url,'_blank');
  let st=$('#pgs');if(!st){st=document.createElement('style');st.id='pgs';document.head.append(st)}st.textContent='@page{size:A4 portrait;margin:8mm}';
@@ -670,7 +782,7 @@ function placeForm(id){if(ME.role!=='admin')return;const x=S.places.find(p=>p.id
 function placeView(id){const x=S.places.find(p=>p.id===id);if(!x)return;const D=S.docs.filter(d=>d.placeId===id).sort((a,b)=>(a.date||'')<(b.date||'')?1:-1),A=ME.role==='admin';
  $('#dlg').innerHTML=`${dh(esc(x.name))}${(x.subs||[]).length?`<p>تشمل: ${x.subs.map(esc).join(' ، ')}</p>`:''}<p><b>عقد صيانة:</b> ${x.hasContract?'نعم'+(x.contractCo?' · '+esc(x.contractCo):'')+(x.contractEnd?' · ينتهي '+esc(x.contractEnd):''):'لا يوجد'}</p>${A?`<div class="bar"><button type="button" onclick="placeForm('${id}')">تعديل / العقد</button><button class="d" type="button" onclick="if(confirm('حذف الخانة؟'))del('places','${id}').then(()=>{$('#dlg').close();render()})">حذف</button></div>`:''}<h4>تقارير الزيارات والمستندات (${D.length})</h4>${can('wo')?`<button type="button" onclick="placePick('${id}')">+ رفع تقرير زيارة / صور</button>`:''}${D.map(d=>docItem(d,'g')).join('')||'<p>لا يوجد</p>'}`;if(!$('#dlg').open)$('#dlg').showModal()}
 function placePick(pid){if(!chkYear())return;const i=document.createElement('input');i.type='file';i.multiple=true;i.accept='image/*,application/pdf';i.onchange=async()=>{const fs=[...i.files];if(!fs.length)return;const ti=prompt('عنوان التقرير (اختياري) مثل: زيارة شركة الصيانة','');if(ti===null)return;toast('جاري الرفع...');
- try{for(const f of fs){const r=await putFile(f,`docs/places/${pid}/${Date.now()}-${f.name}`);await add('docs',{placeId:pid,eqId:'',deptId:'',tid:'',kind:'visit',title:ti||f.name,name:f.name,mime:r.mime||f.type,url:r.url,path:r.path,date:today(),by:ME.email},1)}toast('تم الحفظ')}catch(x){toast('تعذر الرفع: '+x.message)}placeView(pid)};i.click()}
+ try{for(const f of fs){const r=await putFile(f,`docs/places/${pid}/${Date.now()}-${f.name}`);await add('docs',{placeId:pid,eqId:'',deptId:'',tid:'',kind:'visit',title:ti||f.name,name:f.name,mime:r.mime||f.type,url:r.url,path:r.path,date:today(),by:ME.email},1)}saveToast(fs.length)}catch(x){toast('تعذر الرفع: '+x.message)}placeView(pid)};i.click()}
 function fabUp(){let b=$('#fab');if(!b){b=document.createElement('button');b.id='fab';b.type='button';b.textContent='+';b.setAttribute('aria-label','تقرير يومي');b.onclick=()=>drForm();document.body.append(b)}b.hidden=!(ME&&can('wo'))}
 function drTog(c){const r=c.closest('.dr'),b=r.querySelector('.dpb');b.hidden=c.checked;if(!c.checked&&r.dataset.d&&!b.querySelector('.pb'))drProb(r.dataset.d,b.querySelector('button'))}
 function drOpts(did,t){return S.equipment.filter(e=>e.deptId===did&&e.status!=='retired'&&t.every(x=>nz([e.name,e.code,e.serial,e.model,e.mfr].join(' ')).includes(x))).slice(0,60).map(e=>`<option value="${esc(e.id)}">${esc(e.code)} — ${esc(e.name)}${e.serial?' · S/N '+esc(e.serial):''}</option>`).join('')||'<option value="">لا نتائج</option>'}
@@ -761,7 +873,7 @@ function exportXlsx(list){const ex=[...new Set(list.flatMap(e=>Object.keys(e.ext
  const rows=list.map(e=>({'الكود':e.code,'القسم':dep(e.deptId).name,'اسم الجهاز':e.name,'الماركة':e.mfr,'الموديل':e.model,'المسلسل':e.serial,'العدد':e.qty||1,'انتهاء الضمان':e.warranty,'التعاقد':e.contract,'انتهاء التعاقد':e.contractEnd,'المورد':e.supplier,'الموقع':e.room,'الحالة':ST[e.status],...Object.fromEntries(ex.map(h=>[h,e.extra?.[h]??'']))}));
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Equipment');saveXlsx(wb,'equipment.xlsx')}
 function exportGroups(){const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(groupBy(filt(),GM).map(g=>({'الجهاز':g.name,'الماركة':g.mfr,'الموديل':g.model,'الإجمالي':g.total,'عدد الأقسام':Object.keys(g.depts).length,'التوزيع':dist(g)}))),'Groups');saveXlsx(wb,'grouped-equipment.xlsx')}
-function printLabels(list){$('#pa').className='';$('#pgs')&&($('#pgs').textContent='');$('#pa').style.setProperty('--cw',($('#cw')?.value||260)+'px');$('#pa').innerHTML=list.map(e=>`<div class="cd">${qr(eqText(e,1),3)}<div><b>${esc(e.code)}</b><br>${esc(e.name)}<br>${esc(dep(e.deptId).name)}<br>${esc(e.mfr)} ${esc(e.model)}<br>S/N ${esc(e.serial)}<br>الضمان: ${esc(e.warranty||'—')}</div></div>`).join('');$('#dlg').close?.();setTimeout(()=>print(),100)}
+function printLabels(list){$('#pa').className='';$('#pgs')&&($('#pgs').textContent='');$('#pa').style.setProperty('--cw',($('#cw')?.value||260)+'px');$('#pa').innerHTML=list.map(e=>`<div class="cd">${qr(qrUrl(e),3)}<div><b>${esc(e.code)}</b><br>${esc(e.name)}<br>${esc(dep(e.deptId).name)}<br>${esc(e.mfr)} ${esc(e.model)}<br>S/N ${esc(e.serial)}<br>الضمان: ${esc(e.warranty||'—')}</div></div>`).join('');$('#dlg').close?.();setTimeout(()=>print(),100)}
 let TP=null;
 const DF=[['','— اتركه فارغاً'],['seq','م (ترقيم)'],['code','الكود'],['name','اسم الجهاز'],['dept','القسم'],['mfr','الماركة'],['model','الموديل'],['serial','المسلسل'],['qty','العدد'],['warranty','انتهاء الضمان'],['contract','التعاقد'],['contractEnd','انتهاء التعاقد'],['supplier','المورد'],['room','الموقع'],['status','الحالة'],['install','تاريخ التركيب'],['notes','ملاحظات']];
 const GFd=[['','— اتركه فارغاً'],['seq','م (ترقيم)'],['name','اسم الجهاز'],['mfr','الماركة'],['model','الموديل'],['total','الإجمالي'],['ndept','عدد الأقسام'],['dist','التوزيع على الأقسام']];
@@ -1001,12 +1113,18 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  document.addEventListener('pointerdown',()=>{if(armed){armed=0;clearTimeout(tm);trap()}},true);
 })();
 try{const b=document.getElementById('lgl');if(b)b.textContent=LANG==='en'?'العربية':'English'}catch(e){}
-async function start(){$('#lg').hidden=true;await load();await autoSeed();await render();const m=location.hash.match(/^#\/e\/(.+)/);if(m)profile(m[1]);if(!LIVE)toast('وضع تجريبي: البيانات محفوظة في هذا المتصفح فقط حتى تربط Firebase')}
+async function start(){$('#lg').hidden=true;await load();await autoSeed();await render();obInit();const m=location.hash.match(/^#\/e\/(.+)/);if(m)profile(m[1]);if(!LIVE)toast('وضع تجريبي: البيانات محفوظة في هذا المتصفح فقط حتى تربط Firebase')}
+
+const LIBS=[['xlsx.full.min.js','xlsx_full_min.js','XLSX'],['exceljs.min.js','exceljs_min.js','ExcelJS'],['jszip.min.js','jszip_min.js','JSZip']];let _lp=null;
+const libs=()=>_lp||(_lp=new Promise(res=>{const need=LIBS.filter(x=>typeof window[x[2]]==='undefined');let n=need.length;if(!n)return res();const d1=()=>{if(--n<=0)res()};
+ need.forEach(([a,b])=>{const ld=(src,fb)=>{const e=document.createElement('script');e.src=src;e.onload=d1;e.onerror=()=>fb?ld(fb):d1();document.head.append(e)};ld(a,b)})}));
+['backupFull','backupXlsx','restoreBackup','importFiles0','xl','faultXlsx','sampleFile','exportXlsx','exportGroups','tplFile0','tplFill','repXlsx','invXlsx'].forEach(n=>{const f=window[n];if(typeof f==='function')window[n]=async function(...a){await libs();return f.apply(this,a)}});
+addEventListener('load',()=>setTimeout(()=>{const c=navigator.connection;if(!(c&&(c.saveData||/2g/.test(c.effectiveType||''))))(window.requestIdleCallback||setTimeout)(()=>libs(),{timeout:8000})},4000));
 (async()=>{LIVE=await initDB();if(!LIVE)return start();
  $('#lf').onsubmit=async e=>{e.preventDefault();$('#lm').textContent='';try{await AUTH.signInWithEmailAndPassword(lid($('#le').value),$('#lp').value)}catch(x){$('#lm').textContent=x.code==='auth/network-request-failed'?'مفيش اتصال بالإنترنت':'اسم المستخدم أو كلمة المرور غير صحيحة'}};
  $('#lw').onclick=async()=>{const m=$('#le').value.trim();if(!m){$('#lm').textContent='اكتب بريدك الأول';return}if(!m.includes('@')){$('#lm').textContent='الاسترجاع بالبريد بس. اطلب من الأدمن يعيد إنشاء حسابك، وبعد الدخول اربط بريدك من «حسابي»';return}try{await AUTH.sendPasswordResetEmail(m);$('#lm').textContent='اتبعت رابط إعادة التعيين على بريدك'}catch(x){$('#lm').textContent='تعذر الإرسال'}};
- AUTH.onAuthStateChanged(async u=>{if(!u){stopLive();$('#fab')&&($('#fab').hidden=true);$('#lg').hidden=false;return}const r=FS.collection('users').doc(u.uid);let d=(await r.get()).data();
-  if(!d){d={name:u.email,email:u.email,role:'pending',active:true};await r.set(d)}
+ AUTH.onAuthStateChanged(async u=>{if(!u){stopLive();$('#fab')&&($('#fab').hidden=true);$('#lg').hidden=false;return}const r=FS.collection('users').doc(u.uid);let d;try{d=(await r.get({source:'cache'})).data()}catch(e){}
+  if(!d){let sn;try{sn=await r.get({source:'server'})}catch(e){$('#lm').textContent='أول تسجيل دخول محتاج إنترنت';await AUTH.signOut();return}d=sn.data();if(!d){d={name:u.email,email:u.email,role:'pending',active:true};await r.set(d)}}
   if(d.role==='pending'||d.active===false||!(d.role in PERM)){$('#lm').textContent='حسابك بانتظار التفعيل من الأدمن';await AUTH.signOut();return}
   ME={...d,email:u.email,uid:u.uid};UNSUB&&UNSUB();UNSUB=FS.collection('users').doc(u.uid).onSnapshot(sn=>{const x=sn.data();if(!x)return;if(x.active===false||x.role==='pending'||!(x.role in PERM))AUTH.signOut();else{const ch=x.role!==ME.role||JSON.stringify(x.perms||{})!==JSON.stringify(ME.perms||{});ME.role=x.role;ME.perms=x.perms||{};if(ch)render()}},()=>{});start()})})();
 if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(reg=>{const ask=w=>{if(!w||document.getElementById('upd'))return;const b=document.createElement('div');b.id='upd';b.setAttribute('role','alert');b.style.cssText='position:fixed;inset:auto 12px 76px 12px;z-index:99;background:#0f2f38;color:#fff;padding:12px 14px;border-radius:8px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 4px 16px #0006';b.innerHTML='<span>يوجد تحديث جديد للنظام</span><button type="button" style="background:#0b7a75;color:#fff;border:0;padding:8px 14px;border-radius:8px">تحديث الآن</button>';b.querySelector('button').onclick=()=>w.postMessage('SKIP_WAITING');document.body.append(b)};if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w)})})}).catch(()=>{});let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=1;location.reload()})}
